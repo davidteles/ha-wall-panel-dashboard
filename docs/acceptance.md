@@ -108,4 +108,19 @@ Notes, not defects:
 | Delete and uninstall | Pass. Deleted the test dashboard, then **Uninstall**: no resources left |
 | Search after listing | Pass (after hacs/default#14833 was merged). Searching the Marketplace for "wall panel kit" lists *Wall Panel Kit (preview)* as a Dashboard; its menu has no "Remove" entry, so the result comes from the default list, not from the earlier link entry |
 
-Still open: no real home, no older Home Assistant or legacy HACS, no YAML-mode resources, no non-admin user.
+Still open: no real home, no older Home Assistant or legacy HACS, no YAML-mode resources.
+
+**Run 4 · 2026-11-29 · v0.1.2 code (`dist/ha-wall-panel-dashboard.js`, sha256 `34105c4b…1061`, unchanged since v0.1.0) · Home Assistant 2026.11.3 · the Claude desktop app's browser at 507 × 1172 · a new throw-away instance on 127.0.0.1, `demo` integration only**
+
+A non-admin viewer. The file was added as a `/local/` module resource by an admin (not through the Marketplace; the install path is covered by runs 1–3). An admin made a storage dashboard *Wall Test* (`strategy: {type: custom:wall-panel-kit, area: kitchen, layout: tablet}`, visible to all users). Test data: the Kitchen area with three demo lights and a demo switch through their devices.
+
+| Check | Result |
+|---|---|
+| Render for a non-admin | Pass. User *Reader* in the *Users* group (not admin) saw one tile per Kitchen light (3), 0 error cards, no console errors and no Unauthorized messages in the log |
+| Other entities | Pass. The demo switch in the same area was not shown |
+| Editing | Pass. The dashboard menu showed only *Search* and *Assist*; there is no *Edit dashboard* for this user |
+| Tile control | Pass. The tiles are plain tile cards (tap: more info, icon: toggle), nothing extra; tapping a tile icon turned a demo light on |
+
+Found while setting up: since 2026.11 an entity without a name of its own can't get its own area ("set the area on its device instead"), so the demo lights were put in the Kitchen through their devices.
+
+Still open: no real home, no older Home Assistant or legacy HACS, no YAML-mode resources.
