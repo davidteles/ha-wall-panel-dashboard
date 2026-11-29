@@ -2,6 +2,14 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/); each entry links to its full release notes on GitHub, which also say how each change was tested.
 
+## [0.1.3] — 2026-11-29
+
+Docs update, same code.
+
+- **New `CHANGELOG.md`** with every release so far ([#8](https://github.com/davidteles/ha-wall-panel-dashboard/pull/8)).
+- **Acceptance run 4:** a non-admin viewer sees the same tiles, can toggle a light, and gets no *Edit dashboard* ([#9](https://github.com/davidteles/ha-wall-panel-dashboard/pull/9)).
+- `VERSION` in the JS file is now `0.1.3`; that line is the only change to it.
+
 ## [0.1.2] — 2026-11-24
 
 - **Now in the Marketplace's default list** ([hacs/default#14833](https://github.com/hacs/default/pull/14833), merged 2026-11-24): search for **Wall Panel Kit** in **Settings → Marketplace** to install it.
@@ -27,6 +35,7 @@ Preview: one area's lights.
 - An empty or deleted area shows a short message instead of an error.
 - No service calls, no network requests, no tracking, no extra cards. It never changes an existing dashboard or your configuration.
 
+[0.1.3]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.3
 [0.1.2]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.2
 [0.1.1]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.1
 [0.1.0]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.0
