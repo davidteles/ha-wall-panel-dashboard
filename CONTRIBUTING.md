@@ -1,5 +1,7 @@
 # Contributing and branching
 
+The full rules for every stage, with and without AI, are in [SDLC.md](SDLC.md).
+
 ## Branching strategy (GitHub flow)
 
 - **`main` is protected and always releasable.** Nothing is pushed to it directly. Every change arrives as a pull request.
@@ -12,6 +14,7 @@
   | `fix/…` | Bug fixes |
   | `docs/…` | Documentation only |
   | `chore/…` | Tooling, CI, housekeeping |
+  | `release/…` | Release pull requests (version bump + `CHANGELOG.md` entry) |
 
 - **Pull requests:**
   - Must pass the checks.
@@ -37,3 +40,11 @@ No personal data, keys, tokens, codes or private hostnames, ever. Screenshots ar
 Passing tests prove the dashboard that `generate()` returns for made-up registries. They don't prove the Marketplace install or how Home Assistant shows it: that's the checklist in [docs/acceptance.md](docs/acceptance.md), run on a throw-away Home Assistant.
 
 Keep the scope rule: the strategy only ever puts `light.*` entities of the chosen area on the page, makes no service or network calls, and never writes configuration. A change that widens that needs its own opt-in setting and a test.
+
+## Working with AI agents
+
+AI coding agents (Claude Code) follow the same rules, plus the agent rules in [SDLC.md](SDLC.md) (section 3) and [CLAUDE.md](CLAUDE.md):
+
+- Only the owner merges, releases, deletes or makes anything public. An agent never approves or merges a pull request.
+- Commits an agent wrote end with a `Co-Authored-By: Claude …` line, and its pull request bodies end with the "Generated with Claude Code" line.
+- An agent's "tests pass" or "released" is checked (CI, the tag), not taken on its word.
