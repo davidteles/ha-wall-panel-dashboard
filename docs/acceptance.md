@@ -124,3 +124,14 @@ A non-admin viewer. The file was added as a `/local/` module resource by an admi
 Found while setting up: since 2026.11 an entity without a name of its own can't get its own area ("set the area on its device instead"), so the demo lights were put in the Kitchen through their devices.
 
 Still open: no real home, no older Home Assistant or legacy HACS, no YAML-mode resources.
+
+**Run 5 · 2026-12-27 · v0.1.4 code before its version number was set (commit `c313abe`) · Home Assistant 2026.12.3 · the Claude desktop app's browser at 1280 × 800 · a new throw-away instance on 127.0.0.1, stand-in devices only**
+
+The new order of the tiles. The file was added as a `/local/` module resource (not through the Marketplace; the install path is covered by runs 1–3). Test data: an area with six template lights, named so that a plain sort gets them wrong, and an area without lights.
+
+| Check | Result |
+|---|---|
+| Area with lights | Pass. In this order: arandela, Árvore, Broken lamp (Unavailable), Lamp 2, Lamp 10, Zebra. The area's name is in the heading, 0 error cards, no console errors |
+| Area without lights | Pass. "There are no lights in Test garage yet" |
+
+Still open: the same as after run 4.

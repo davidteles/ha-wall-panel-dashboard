@@ -2,6 +2,17 @@
 
 All notable changes to this project. Versions follow [semantic versioning](https://semver.org/); each entry links to its full release notes on GitHub, which also say how each change was tested.
 
+## [0.1.4] — 2026-12-27
+
+Tiles are sorted by the name they show ([#13](https://github.com/davidteles/ha-wall-panel-dashboard/pull/13)).
+
+- **Order of the tiles:** a tile shows the light's full name, but the list was sorted by the name in the registry, which is often only its last part, such as "Light". The order could look random. It's now sorted by the name you see.
+- **Your language's order:** "Árvore" comes with the A's, and "Lamp 2" before "Lamp 10".
+- **Tests:** 18 unit tests (2 new). Checked on a throw-away Home Assistant 2026.12.3 too ([run 5](https://github.com/davidteles/ha-wall-panel-dashboard/blob/v0.1.4/docs/acceptance.md#results)). Not used in a real home.
+- **Housekeeping:** SDLC rules and an AI-agent guide ([#11](https://github.com/davidteles/ha-wall-panel-dashboard/pull/11), [#12](https://github.com/davidteles/ha-wall-panel-dashboard/pull/12)).
+
+_Upgrading:_ update and reload the browser.
+
 ## [0.1.3] — 2026-11-29
 
 Docs update, same code.
@@ -35,6 +46,7 @@ Preview: one area's lights.
 - An empty or deleted area shows a short message instead of an error.
 - No service calls, no network requests, no tracking, no extra cards. It never changes an existing dashboard or your configuration.
 
+[0.1.4]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.4
 [0.1.3]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.3
 [0.1.2]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.2
 [0.1.1]: https://github.com/davidteles/ha-wall-panel-dashboard/releases/tag/v0.1.1
