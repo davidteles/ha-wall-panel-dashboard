@@ -84,6 +84,29 @@ test("one area: its lights as sorted tiles under a heading with the area icon", 
   assert.deepEqual(tiles(dash), ["light.ceiling", "light.kitchen_spots", "light.under_cabinet"]);
 });
 
+test("tiles are sorted by the name they show, not by the shorter registry name", () => {
+  const hass = fakeHass();
+  // An integration that names the entity "Light" inside the device "Window lamp" shows "Window lamp Light".
+  hass.entities["light.window"] = { entity_id: "light.window", area_id: "kitchen", name: "A light" };
+  hass.states["light.window"] = on("Window lamp A light");
+  assert.deepEqual(lightsInArea(hass, "kitchen"), [
+    "light.ceiling", "light.kitchen_spots", "light.under_cabinet", "light.window",
+  ]);
+});
+
+test("names are compared like Home Assistant does: numbers as numbers, accents in place", () => {
+  const hass = { ...fakeHass(), locale: { language: "pt" } };
+  const names = ["Lâmpada 10", "Zona do lava-loiça", "Árvore de Natal", "lâmpada 2", "Bancada"];
+  names.forEach((name, i) => {
+    hass.entities[`light.g${i}`] = { entity_id: `light.g${i}`, area_id: "garage" };
+    hass.states[`light.g${i}`] = on(name);
+  });
+  const shown = lightsInArea(hass, "garage").map((id) => hass.states[id].attributes.friendly_name);
+  assert.deepEqual(shown, ["Árvore de Natal", "Bancada", "lâmpada 2", "Lâmpada 10", "Zona do lava-loiça"]);
+  // A language the browser doesn't know must not break the page.
+  assert.equal(lightsInArea({ ...hass, locale: { language: "not a language" } }, "garage").length, 5);
+});
+
 test("device area counts, but an entity's own area overrides its device", () => {
   assert.deepEqual(lightsInArea(fakeHass(), "office"), ["light.desk_lamp", "light.office_ceiling"]);
   assert.ok(!lightsInArea(fakeHass(), "kitchen").includes("light.desk_lamp"));

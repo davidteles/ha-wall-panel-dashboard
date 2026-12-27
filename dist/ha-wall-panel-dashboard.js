@@ -33,13 +33,24 @@ function areaOfEntity(entity, devices) {
   return device ? device.area_id || null : null;
 }
 
+/** The name the tile shows. The registry's own name can be just the last part of it. */
 function displayName(entityId, entity, states) {
   const state = states[entityId];
-  return (
-    (entity && entity.name) ||
+  return String(
     (state && state.attributes && state.attributes.friendly_name) ||
-    entityId
+    (entity && entity.name) ||
+    entityId,
   );
+}
+
+/** Orders names the way Home Assistant does: in the user's language, "Lamp 2" before "Lamp 10". */
+function nameCollator(hass) {
+  const options = { numeric: true };
+  try {
+    return new Intl.Collator((hass.locale && hass.locale.language) || undefined, options);
+  } catch {
+    return new Intl.Collator(undefined, options); // a language tag the browser doesn't know
+  }
 }
 
 /**
@@ -60,11 +71,9 @@ export function lightsInArea(hass, areaId) {
     if (areaOfEntity(entity, devices) !== areaId) continue;
     found.push(entityId);
   }
-  return found.sort((a, b) => {
-    const na = String(displayName(a, entities[a], states)).toLowerCase();
-    const nb = String(displayName(b, entities[b], states)).toLowerCase();
-    return na < nb ? -1 : na > nb ? 1 : a < b ? -1 : a > b ? 1 : 0;
-  });
+  const names = Object.fromEntries(found.map((id) => [id, displayName(id, entities[id], states)]));
+  const collator = nameCollator(hass);
+  return found.sort((a, b) => collator.compare(names[a], names[b]) || (a < b ? -1 : 1));
 }
 
 function messageView(title, text, layout) {
